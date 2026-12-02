@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 3 Slides</title>
+<style>
+:root{
+  --teal:#0F4C5C; --orange:#B94A0B; --red:#9A031E; --green:#2E7D6B; --grey:#5C6B7A;
+  --amber:#F2B134; --pale:#EAF2F2; --ink:#1B1F2A; --white:#FFFFFF; --code:#1B1F2A;
+  --head:'Cambria','Georgia','Times New Roman',serif;
+  --body:'Calibri','Segoe UI','Helvetica Neue',Arial,sans-serif;
+  --mono:'Cascadia Mono','Consolas','Courier New',monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#111820;font-family:var(--body);color:var(--ink);overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--white);padding:46px 64px 56px;display:none;flex-direction:column;overflow:hidden}
+.slide.active{display:flex}
+.slide.dark{background:var(--teal);color:var(--white)}
+.slide.ink{background:var(--ink);color:var(--white)}
+.slide.mentor{background:#FFF7E3}
+.slide.demo{border-top:14px solid var(--orange)}
+.slide.turn{border-top:14px solid var(--green)}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.15}
+h1{font-size:56px}
+h2{font-size:40px;color:var(--teal);margin-bottom:6px;padding-right:230px}
+.dark h2,.ink h2{color:var(--white)}
+h3{font-size:22px;color:var(--teal);margin-bottom:6px}
+.lead{font-size:21px;color:var(--grey);margin:4px 0 16px;max-width:1100px;line-height:1.4}
+.dark .lead,.ink .lead{color:#CFE0E0}
+p{margin:0 0 10px;font-size:20px;line-height:1.45}
+ul,ol{margin:0 0 8px;padding-left:24px;font-size:20px;line-height:1.45}
+li{margin:3px 0}
+.kicker{font-size:15px;font-weight:700;letter-spacing:4px;color:var(--amber);text-transform:uppercase;margin-bottom:12px}
+.label{display:inline-block;font-weight:700;letter-spacing:3px;font-size:14px;color:#fff;padding:4px 12px;border-radius:6px;margin-bottom:10px;align-self:flex-start}
+.label.demo{background:var(--orange)}.label.turn{background:var(--green)}.label.mentor{background:var(--red)}
+.tag{position:absolute;top:48px;right:64px;background:var(--pale);color:var(--teal);font-weight:700;font-size:15px;padding:6px 14px;border-radius:20px}
+.dark .tag,.ink .tag{background:rgba(255,255,255,.12);color:var(--amber)}
+.footer{position:absolute;left:64px;right:64px;bottom:18px;display:flex;justify-content:space-between;font-size:13px;color:var(--grey)}
+.dark .footer,.ink .footer{color:#9DB8BC}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--pale);border-radius:12px;padding:16px 20px}
+.mentor .card{background:#fff}
+.card.dark{background:var(--teal);color:var(--white)}
+.card.dark h3{color:var(--amber)}
+.card p,.card li{font-size:18.5px}
+.grid>.codewrap{min-width:0}
+.card h3 .n{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-family:var(--body);font-size:15px;margin-right:8px;vertical-align:middle}
+.band{background:var(--teal);color:var(--white);border-radius:12px;padding:14px 22px;font-size:19px;font-weight:700;margin-top:auto}
+.band.say{background:#FDF3DC;color:var(--ink);font-weight:400;border-left:6px solid var(--amber)}
+.band.say b{color:var(--orange)}
+.band.fail{background:#F9E3E6;color:var(--ink);font-weight:400;border-left:6px solid var(--red)}
+.band.fail b{color:var(--red)}
+.red{color:var(--red)}.green{color:var(--green)}.orange{color:var(--orange)}.teal{color:var(--teal)}.muted{color:var(--grey)}
+.small{font-size:16px!important}
+code{font-family:var(--mono);font-size:.9em;background:var(--pale);padding:1px 5px;border-radius:4px}
+.dark code,.card.dark code,.band code{background:rgba(255,255,255,.15)}
+.band.say code,.band.fail code{background:rgba(0,0,0,.07)}
+.codewrap{position:relative}
+pre{margin:0;background:var(--code);color:#F4F7F7;font-family:var(--mono);font-size:15px;line-height:1.5;padding:14px 18px;border-radius:12px;white-space:pre;overflow:hidden}
+pre .c{color:#8FB8BF}pre .s{color:#F2C97A}pre .k{color:#F29A6B}
+.copy{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:6px;padding:4px 10px;font-size:13px;cursor:pointer;font-family:var(--body)}
+.copy:hover{background:rgba(255,255,255,.28)}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th{background:var(--teal);color:#fff;text-align:left;padding:8px 12px}
+td{background:var(--pale);padding:8px 12px;border-top:2px solid #fff;vertical-align:top}
+.mentor td{background:#fff}
+td.blank{height:36px}
+tr.demo td{background:#FCE9DE}tr.turn td{background:#E3F1EC}tr.qa td{background:#FDF3DC}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding-left:40px;margin:0 0 9px;font-size:18.5px;line-height:1.4}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+.turn .steps li::before{background:var(--green)}
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar{display:grid;grid-template-columns:240px 1fr 90px;align-items:center;gap:12px;font-size:18.5px}
+.bar .track{height:28px;background:var(--pale);border-radius:6px;overflow:hidden}
+.bar .fill{height:100%;border-radius:6px}
+.bar .v{font-weight:700}
+.big{font-family:var(--head);font-size:72px;font-weight:700;color:var(--amber);line-height:1}
+.flow{display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr 30px 1fr;align-items:stretch;gap:6px}
+.flow .arrow{display:flex;align-items:center;justify-content:center;color:var(--grey);font-size:28px}
+.pill{display:inline-block;background:#fff;color:var(--teal);font-weight:700;border-radius:16px;padding:2px 10px;font-size:14px;margin:2px 4px 2px 0}
+.dashed{border:2px dashed var(--grey);background:#fff}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;background:#0B1116;color:#E6EEF0;font-size:16px;line-height:1.5;padding:14px 22px;border-top:3px solid var(--amber);display:none;font-family:var(--body)}
+#notes b{color:var(--amber)}
+#progress{position:fixed;left:0;top:0;height:4px;background:var(--amber);transition:width .2s}
+#hint{position:fixed;left:12px;top:10px;color:#CFE0E0;background:rgba(0,0,0,.6);padding:4px 10px;border-radius:6px;font-size:13px;font-family:var(--body);transition:opacity .6s}
+aside.notes{display:none}
+@media print{
+  html,body{overflow:visible;background:#fff}
+  #stage{position:static;transform:none!important;width:auto;height:auto}
+  .slide{display:flex!important;position:relative;width:1280px;height:720px;page-break-after:always}
+  #notes,#progress,#hint,.copy{display:none!important}
+  @page{size:1280px 720px;margin:0}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="stage">
+
+<!-- ============ OPENING ============ -->
+<section class="slide dark">
+  <div style="margin-top:110px">
+    <div class="kicker">Week 3 · AI Mentor FCI</div>
+    <h1>Gen-AI Tools for the<br>Modern Developer</h1>
+  </div>
+  <div class="footer"><span>Gen-AI &amp; Agentic Systems for Academic Staff</span><span>1</span></div>
+  <aside class="notes">Welcome. Say: the talk is a good base, but models, names and prices have changed a lot since it was recorded, so today is about what exists now, with live calls. Baseline: Mahara-Tech technical talk id=2299 (10 videos).</aside>
+</section>
+
+<section class="slide">
+  <span class="tag">Opening</span>
+  <h2>Today's plan</h2>
+  <table style="font-size:16.5px">
+    <tr><th style="width:32%">Part</th><th>What happens</th></tr>
+    <tr><td>Opening</td><td>The plan for today</td></tr>
+    <tr><td>Talk tour</td><td>What you studied, and what has changed since</td></tr>
+    <tr><td>Models and features today</td><td>OpenAI's current models and the new API features</td></tr>
+    <tr class="demo"><td>First API call</td><td>Anatomy of a call · <b>Demo 1</b> first call from an empty folder · <b>Demo 2</b> Responses API</td></tr>
+    <tr class="demo"><td>Tokens and cost</td><td><b>Demo 3</b> token counts and cost · <b>Your turn</b> work out a cost</td></tr>
+    <tr class="demo"><td>Key safety</td><td><b>Demo 4</b> Git never sees the key</td></tr>
+    <tr class="demo"><td>Structured output</td><td><b>Demo 5</b> a schema, validation, and a structured call</td></tr>
+    <tr class="turn"><td>Function calling</td><td>The idea · <b>Your turn</b> draw the four steps</td></tr>
+    <tr class="demo"><td>Images</td><td><b>Demo 6</b> send a chart to the model</td></tr>
+    <tr class="qa"><td>Q&amp;A</td><td>Your questions</td></tr>
+    <tr class="turn"><td>Task review</td><td>The task · <b>Review time</b> 3 participants show their work · compare costs · problems · close</td></tr>
+  </table>
+  <div class="footer"><span>AI Mentor FCI · Week 3</span><span>2</span></div>
+  <aside class="notes">If you run late: drop Demo 6 first, then shorten the talk tour. Orange rows contain demos, green rows contain activities for the group.</aside>
+</section>
+
+<!-- ============ TALK TOUR ============ -->
+<section class="slide">
+  <span class="tag">Talk tour</span>
+  <h2>What you studied</h2>
+  <p class="lead">One technical talk in 10 videos. The ideas still hold. Many names, models and prices do not, because it was recorded before the current generation of models.</p>
+  <div class="grid g2" style="gap:10px">
+    <div class="card" style="padding:10px 18px"><b class="orange">VID01</b> &nbsp;AI-powered coding assistant tools</div>
+    <div class="card" style="padding:10px 18px"><b class="orange">VID06</b> &nbsp;Example: chat completion</div>
+    <div class="card" style="padding:10px 18px"><b class="red">VID02</b> &nbsp;Azure, Hugging Face, GitHub models</div>
+    <div class="card" style="padding:10px 18px"><b class="orange">VID07</b> &nbsp;Example: image generation</div>
+    <div class="card" style="padding:10px 18px"><b class="orange">VID03</b> &nbsp;GitHub Copilot: statistics, features</div>
+    <div class="card" style="padding:10px 18px"><b class="red">VID08</b> &nbsp;Assistants API, function calling, structured output</div>
+    <div class="card" style="padding:10px 18px"><b class="red">VID04</b> &nbsp;CodeiumAI extension in Visual Studio</div>
+    <div class="card" style="padding:10px 18px"><b class="orange">VID09</b> &nbsp;Fine-tuning and RAG</div>
+    <div class="card" style="padding:10px 18px"><b class="red">VID05</b> &nbsp;OpenAI APIs: key, pricing, parameters</div>
+    <div class="card" style="padding:10px 18px"><b class="orange">VID10</b> &nbsp;Agentic frameworks, LAM, VLM</div>
+  </div>
+  <p class="small muted" style="margin-top:12px">Red: something in that video has been renamed, replaced or repriced since recording.</p>
+  <div class="footer"><span>AI Mentor FCI · Week 3</span><span>3</span></div>
+  <aside class="notes">Ask: which video was the most useful for your own teaching? Do not re-teach each video.</aside>
+</section>
+
+<section class="slide">
+  <span class="tag">Talk tour</span>
+  <h2>What changed since the talk</h2>
+  <p class="lead">Three things in the talk no longer exist under the same name. If you teach from the videos, use the current names.</p>
+  <div class="grid g3">
+    <div class="card"><h3 class="red">VID02 · GitHub Models</h3><p class="muted small">In the talk: GitHub as a model catalogue.</p><p><b>Retired on 30 July 2026.</b> Use Microsoft Foundry or Hugging Face to browse models.</p></div>
+    <div class="card"><h3 class="red">VID04 · Codeium</h3><p class="muted small">In the talk: the Codeium extension.</p><p><b>Now Windsurf Plugins.</b> The Windsurf editor became Devin Desktop in June 2026.</p></div>
+    <div class="card"><h3 class="red">VID08 · Assistants API</h3><p class="muted small">In the talk: the Assistants API.</p><p><b>Shut down on 26 August 2026.</b> OpenAI now recommends the Responses API.</p></div>
+  </div>
+  <div class="band">What still works: the chat-completion call from VID06. The same call also reaches Groq, Gemini and Ollama, our fallbacks today.</div>
+  <div class="footer"><span>AI Mentor FCI · Week 3</span><span>4</span></div>
+  <aside class="notes">Programme sheet (required): current product and API naming, VID04 and VID08. Sources: GitHub changelog (GitHub Models retired 30 July 2026); third-party guide updated August 2026 (Windsurf Plugins; Devin Desktop renaming on 2 June 2026); OpenAI Assistants docs (sunset 26 August 2026); OpenAI migration guide ("While Chat Completions remains supported, Responses is recommended for all new projects", re-checked 26 Nov 2026).</aside>
+</section>
+
+<section class="slide">
+  <span class="tag">Talk tour</span>
+  <h2>Coding assistants, and where models live</h2>
+  <p class="lead">Two ideas from the first videos, briefly. Week 4 goes deep on coding assistants.</p>
+  <div class="grid g2">
+    <div class="card"><h3>Coding assistants (VID01, 03, 04)</h3><p>AI tools inside your editor that suggest, explain and fix code as you work. The talk shows GitHub Copilot and Codeium, now Windsurf Plugins.</p><p class="muted small">Next week: Copilot completions, chat modes, giving it context, and reviewing what it writes.</p></div>
+    <div class="card"><h3>Where models live (VID02)</h3><ul style="font-size:18px">
+      <li><b>Catalogues</b> such as Microsoft Foundry and Hugging Face list models to try or deploy.</li>
+      <li><b>Hosted APIs</b> such as OpenAI, Gemini and Groq: send a request, pay per token.</li>
+      <li><b>On your computer</b> with Ollama: open-weight models, no key, no per-call cost.</li></ul></div>
+  </div>
+  <div class="band">"Open" means you can download the weights and run them yourself. You still pay, with hardware and setup time.</div>
+  <div class="footer"><span>AI Mentor FCI · Week 3</span><span>5</span></div>
+  <aside class="notes">The three groups are my simple framing, not quotes from the talk. Do not demo Windsurf: a third-party guide says its free plugin moved to a metered model.</aside>
+</section>
+
+<section class="slide">
+  <span class="tag">Talk tour</span>
+  <h2>Named and placed</h2>
+  <p class="lead">Five terms from the last two videos. Today you only need what each one is, and when it comes back in the programme.</p>
+  <div class="grid g3">
+    <div class="card"><h3 class="orange">Fine-tuning</h3><p>Train a model further on your own examples. It changes the model itself.</p></div>
+    <div class="card"><h3 class="orange">RAG</h3><p>Retrieve relevant documents first, then let the model answer from them. Weeks 12 and 13.</p></div>
+    <div class="card"><h3 class="orange">Agentic frameworks</h3><p>Libraries that run the "model plus tools" loop for you. Week 8.</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3 class="orange">LAM: large action model</h3><p>Built to take actions on a computer or a service, not only to write text.</p></div>
+    <div class="card"><h3 class="orange">VLM: vision-language model</h3><p>Reads images and text together. You will see one read a chart in Demo 6.</p></div>
+  </div>
+  <div class="footer"><span>AI Mentor FCI · Week 3</span><span>6</span></div>
+  <aside class="notes">Handbook: fine-tuning and RAG at concept level; agentic frameworks, LAMs and VLMs named and placed. Week numbers from the handbook.</aside>
+</section>
+
+<!-- ============ MODELS & FEATURES ============ -->
+<section class="slide">
+  <span class="tag">Models today</span>
+  <h2>OpenAI's models today</h2>
+  <p class="lead">The talk shows an older generation. Today OpenAI's text models come as a family with clear roles. Pick by the job, not by the biggest name.</p>
+  <table>
+    <tr><th style="width:22%">Model</th><th>What it is for</th><th style="width:24%">Price per 1M tokens (in / out)</th></tr>
+    <tr><td><b>gpt-6.2-astra</b></td><td>The most capable. The hardest reasoning and coding work.</td><td>$8.00 / $40.00</td></tr>
+    <tr><td><b>gpt-6.2-sol</b></td><td>The everyday default for coding and running agents.</td><td>$2.00 / $10.00</td></tr>
+    <tr><td><b>gpt-6.1-terra</b></td><td>Fast and efficient; visual reasoning and computer use.</td><td class="muted">see the pricing page</td></tr>
+    <tr><td><b>gpt-6-luna</b> <span class="pill" style="background:var(--amber);color:var(--ink)">today's demos</span></td><td>The most efficient. Focused, high-volume tasks. Reads text and images.</td><td>$0.10 / $0.50</td></tr>
+  </table>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><b>Beyond text:</b> image models (<code>gpt-image-2.6</code>) generate and edit images, which is what VID07 showed with an older model.</div>
+    <div class="card"><b>Voice:</b> realtime models (<code>gpt-live-1.1</code>, <code>gpt-realtime-2.1</code>) hold spoken conversations.</div>
+  </div>
+  <div class="footer"><span>AI Mentor FCI · Week 3</span><span>7</span></div>
+  <aside class="notes">OpenAI models overview, read 26 Nov 2026: start with gpt-6.2-astra for complex reasoning and coding, gpt-6.2-sol for balance of capability and cost, gpt-6-luna for high-volume, cost-sensitive work. Prices: OpenAI pricing page standard tier (astra, sol) and gpt-6-luna model page, 26 Nov 2026. No standard price found for gpt-6.1-terra. Ask: which of these would you give students for a lab, and why?</aside>
+</section>
+
+<section class="slide">
+  <span class="tag">Models today</span>
+  <h2>Features that are new since the talk</h2>
+  <p class="lead">These capabilities come back in every later week. Several of them you will see live today.</p>
+  <div class="grid g3">
+    <div class="card"><h3>Responses API</h3><p>OpenAI's newer way to call a model. Chat Completions still works; Responses is recommended for new projects. <span class="pill">Demo 2</span></p></div>
+    <div class="card"><h3>Reasoning models</h3><p>The model "thinks" before it answers. You can set the effort, from <code>none</code> to <code>max</code>, and you pay for the thinking tokens. <span class="pill">Demo 3</span></p></div>
+    <div class="card"><h3>Structured outputs</h3><p>The model replies in a JSON shape you define, and your code checks it. <span class="pill">Demo 5</span></p></div>
+    <div class="card"><h3>Tools and function calling</h3><p>The model can ask your code to run a function, or use built-in tools such as web search and file search. <span class="pill">Function calling</span></p></div>
+    <div class="card"><h3>Image input</h3><p>Send a picture with your question. Even gpt-6-luna, the cheapest in the family, accepts images. <span class="pill">Demo 6</span></p></div>
+    <div class="card"><h3>Prompt caching</h3><p>A repeated long start of a prompt costs much less: for gpt-6-luna, $0.01 instead of $0.10 per 1M input tokens.</p></div>
+  </div>
+  <div class="footer"><span>AI Mentor FCI · Week 3</span><span>8</span></div>
+  <aside class="notes">gpt-6-luna model page (26 Nov 2026): streaming, structured outputs, function calling, file search, image input, web search, prompt caching; reasoning effort none, low, medium (default), high, xhigh, max; cached input $0.01. GPT-6 Sol and Luna announcement: cached input reads get a 90% discount. Prompt caching is awareness only today.</aside>
+</section>
+
+<section class="slide">
+  <span class="tag">Models today</span>
+  <h2>Prompt caching: pay less for what repeats</h2>
+  <p class="lead">Many calls start with the same long text: the same instructions, the same handbook. The provider keeps that start for a while, so the next call reads it from the cache at a much lower price.</p>
+  <svg viewBox="0 0 1152 300" width="1152" height="300" role="img" aria-label="Three requests with the same start; the first stores it, the next two read it from the cache">
+    <style>
+      .rl{font:700 19px Calibri,'Segoe UI',Arial,sans-serif;fill:#0F4C5C}
+      .bt{font:700 17px Calibri,'Segoe UI',Arial,sans-serif;fill:#1B1F2A}
+      .bs{font:15px Calibri,'Segoe UI',Arial,sans-serif;fill:#1B1F2A}
+      .qt{font:700 16px Calibri,'Segoe UI',Arial,sans-serif;fill:#FFFFFF}
+      .pr{font:700 17px Calibri,'Segoe UI',Arial,sans-serif}
+      .ps{font:15px Calibri,'Segoe UI',Arial,sans-serif;fill:#5C6B7A}
+      .hd{font:700 15px Calibri,'Segoe UI',Arial,sans-serif;fill:#5C6B7A;letter-spacing:1px}
+    </style>
+    <text class="hd" x="150" y="16">SAME START · 10,000 TOKENS</text>
+    <text class="hd" x="800" y="16">NEW PART</text>
+    <text class="hd" x="930" y="16">PRICE OF THE START</text>
+    <g>
+      <text class="rl" x="0" y="66">Request 1</text>
+      <rect x="150" y="34" width="635" height="56" rx="8" fill="#F2B134"/>
+      <text class="bt" x="166" y="58">Instructions + course handbook</text>
+      <text class="bs" x="166" y="80">First time: processed and stored in the cache</text>
+      <rect x="795" y="34" width="120" height="56" rx="8" fill="#0F4C5C"/>
+      <text class="qt" x="855" y="67" text-anchor="middle">Question 1</text>
+      <text class="pr" x="930" y="60" fill="#B94A0B">$0.125 per 1M</text>
+      <text class="ps" x="930" y="82">a cache write</text>
+    </g>
+    <g>
+      <text class="rl" x="0" y="160">Request 2</text>
+      <rect x="150" y="128" width="635" height="56" rx="8" fill="#CDE7DE"/>
+      <rect x="150" y="128" width="635" height="56" rx="8" fill="none" stroke="#2E7D6B" stroke-width="2" stroke-dasharray="6 5"/>
+      <text class="bt" x="166" y="152">Instructions + course handbook</text>
+      <text class="bs" x="166" y="174">Read from the cache</text>
+      <rect x="795" y="128" width="120" height="56" rx="8" fill="#0F4C5C"/>
+      <text class="qt" x="855" y="161" text-anchor="middle">Question 2</text>
+      <text class="pr" x="930" y="154" fill="#2E7D6B">$0.01 per 1M</text>
+      <text class="ps" x="930" y="176">cached input</text>
+    </g>
+    <g>
+      <text class="rl" x="0" y="254">Request 3</text>
+      <rect x="150" y="222" width="635" height="56" rx="8" fill="#CDE7DE"/>
+      <rect x="150" y="222" width="635" height="56" rx="8" fill="none" stroke="#2E7D6B" stroke-width="2" stroke-dasharray="6 5"/>
+      <text class="bt" x="166" y="246">Instructions + course handbook</text>
+      <text class="bs" x="166" y="268">Read from the cache</text>
+      <rect x="795" y="222" width="120" height="56" rx="8" fill="#0F4C5C"/>
+      <text class="qt" x="855" y="255" text-anchor="middle">Question 3</text>
+      <text class="pr" x="930" y="248" fill="#2E7D6B">$0.01 per 1M</text>
+      <text class="ps" x="930" y="270">cached input</text>
+    </g>
+  </svg>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><b>The new part</b><p class="small">The question is new every time, so it is paid at the normal input price: $0.10 per 1M.</p></div>
+    <div class="card"><b>Ten times cheaper</b><p class="small">10,000 start tokens cost $0.001 normally, and $0.0001 when read from the cache.</p></div>
+    <div class="card"><b>The rule</b><p class="small">Put what stays the same first, and what changes last. Change one word at the start and the cache is missed.</p></div>
+  </div>
+  <div class="footer"><span>AI Mentor FCI · Week 3</span><span>9</span></div>
+  <aside class="notes">Awareness only, no demo. Prices for gpt-6-luna from its model page (read 26 Nov 2026): input $0.10, cached input $0.01, cache writes $0.125 per 1M tokens. The GPT-6 Sol and Luna announcement says cached input reads get a 90% discount, caching has higher default hit rates, and developers can set explicit breakpoints to choose where the cached prefix ends. Worked numbers: 10,000 tokens × $0.10 / 1,000,000 = $0.001; 10,000 × $0.01 / 1,000,000 = $0.0001. I did not check how long a cached start is kept, so do not promise a time; say "for a while". The handbook example is invented for the picture.</aside>
+</section>
+
+<!-- ============ FIRST API CALL ============ -->
+<section class="slide">
+  <span class="tag">First API call</span>
+  <h2>Anatomy of an API request</h2>
+  <p class="lead">Every call, to any provider, has the same parts. Learn these once and every later week makes sense.</p>
+  <div class="grid" style="grid-template-columns:1.1fr 60px 1fr;align-items:stretch">
+    <div class="grid" style="gap:10px">
+      <div class="card" style="padding:12px 18px"><b class="teal">Endpoint</b> &nbsp;where the request goes: the base URL</div>
+      <div class="card" style="padding:12px 18px"><b class="teal">Key</b> &nbsp;who you are; read from <code>.env</code>, never typed in code</div>
+      <div class="card" style="padding:12px 18px"><b class="teal">Model</b> &nbsp;which model answers</div>
+      <div class="card" style="padding:12px 18px"><b class="teal">Messages</b> &nbsp;a system prompt (the rules) and a user prompt (the question)</div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:center;font-size:44px;color:var(--orange)">→</div>
+    <div class="grid" style="gap:10px">
+      <div class="card dark"><h3>The answer</h3><p><code>choices[0].message.content</code></p><p class="small" style="color:#CFE0E0">The text the model wrote.</p></div>
+      <div class="card" style="background:var(--green);color:#fff"><h3 style="color:#fff">The usage</h3><p style="color:#fff"><code style="background:rgba(255,255,255,.15)">prompt_tokens</code>, <code style="background:rgba(255,255,255,.15)">completion_tokens</code>, <code style="background:rgba(255,255,255,.15)">total_tokens</code></p><p class="small" style="color:#E3F1EC">Where the cost comes from.</p></div>
+    </div>
+  </div>
+  <p class="small muted" style="margin-top:14px">Roles and parameters, such as temperature, are covered in depth in Week 5.</p>
+  <div class="footer"><span>AI Mentor FCI · Week 3</span><span>10</span></div>
+  <aside class="notes">Draw it on the board first, then show the slide. Programme sheet (required): first API call: endpoint, model, messages, response; roles and parameters in Week 5.</aside>
+</section>
+
+<section class="slide">
+  <span class="tag">First API call</span>
+  <h2>Providers and fallbacks</h2>
+  <p class="lead">Today's demos run on OpenAI with the shared mentor key. If it fails, we switch provider. The code stays the same; only the key, the base URL and the model change.</p>
+  <table style="font-size:16.5px">
+    <tr><th></th><th>Main: OpenAI</th><th>Fallback 1: Groq</th><th>Fallback 2: Ollama</th><th>Spare: Gemini</th></tr>
+    <tr><td><b>Key in .env</b></td><td><code>OPENAI_API_KEY</code></td><td><code>GROQ_API_KEY</code></td><td>none</td><td><code>GEMINI_API_KEY</code></td></tr>
+    <tr><td><b>Base URL</b></td><td>library default</td><td><code>api.groq.com/openai/v1</code></td><td><code>localhost:11434/v1/</code></td><td style="font-size:14px"><code>generativelanguage.googleapis.com<br>/v1beta/openai/</code></td></tr>
+    <tr><td><b>Model</b></td><td><code>gpt-6-luna</code></td><td><code>openai/gpt-oss-20b</code></td><td><code>llama3.2</code></td><td><code>gemini-3.1-flash-lite</code></td></tr>
+    <tr><td><b>Cost</b></td><td>paid, shared key</td><td>free plan, rate limits</td><td>free, your computer</td><td>free tier, limits</td></tr>
+    <tr><td><b>Use it when</b></td><td>always, first</td><td>OpenAI fails</td><td>no internet</td><td>extra option</td></tr>
+  </table>
+  <div class="band" style="margin-top:14px">The demo key is for this session only. For your own work, use your own key or one of the free paths.</div>
+  <div class="footer"><span>AI Mentor FCI · Week 3</span><span>11</span></div>
+  <aside class="notes">Handbook mentor preparation: provide the free-tier or local path, and have a fallback ready for regional access problems. Groq was tested by the mentor on 25 Nov 2026. Gemini returned 503 (server busy) in testing, so it is a spare. Ollama works without internet; in testing it misread "token" without context, so give it a clear prompt.</aside>
+</section>
+
+<section class="slide">
+  <span class="tag">First API call</span>
+  <h2>The request in code: Chat Completions</h2>
+  <p class="lead">The call from VID06, written for today's model. It is the same shape for OpenAI, Groq, Gemini and Ollama, which is why we demo it first.</p>
+  <div class="grid" style="grid-template-columns:1.55fr 1fr;align-items:start">
+    <div class="codewrap"><button class="copy">Copy</button><pre>import os
+from dotenv import load_dotenv
+from openai import OpenAI
+
+load_dotenv()    <span class="c"># reads OPENAI_API_KEY from .env</span>
+client = OpenAI(api_key=os.getenv(<span class="s">"OPENAI_API_KEY"</span>))
+
+response = client.chat.completions.create(
+    model=<span class="s">"gpt-6-luna"</span>,
+    messages=[
+        {<span class="s">"role"</span>: <span class="s">"system"</span>, <span class="s">"content"</span>: <span class="s">"Answer in two sentences."</span>},
+        {<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"Explain what a token is."</span>},
+    ],
+)
+
+print(response.choices[0].message.content)
+print(response.usage.prompt_tokens, response.usage.completion_tokens)</pre></div>
+    <div class="grid" style="gap:12px">
+      <div class="card"><b class="orange">client</b><p class="small">Who you are and where requests go. For OpenAI the base URL is the library's default.</p></div>
+      <div class="card"><b class="orange">model, messages</b><p class="small">Which model answers, and what you ask.</p></div>
+      <div class="card"><b class="green">usage</b><p class="small">The token counts you will turn into cost.</p></div>
+    </div>
+  </div>
+  <div class="footer"><span>AI Mentor FCI · Week 3</span><span>12</span></div>
+  <aside class="notes">The gpt-6-luna model page lists Chat Completions as supported. Tested against a local mock, not yet against OpenAI: run it once with the shared key before the session.</aside>
+</section>
+
+<section class="slide demo">
+  <span class="tag">Demo</span>
+  <span class="label demo">DEMO 1</span>
+  <h2>Your first call, from an empty folder</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;align-items:start;margin-top:6px">
+    <div><ol class="steps"><li>Make one folder for the project. The key goes in a file called <code>.env</code> inside it, never in the code.</li><li>Create a virtual environment and turn it on: a private set of packages for this project only.</li><li>Install the three libraries.</li><li>Create <code>.gitignore</code> with two lines: <code>.env</code> and <code>.venv/</code></li><li>Write <code>first_call.py</code>: the code on the previous slide.</li><li>Run it. Read the answer, then the input and output token counts.</li><li>Print the whole response, and find the answer, the model name and the usage in it.</li></ol></div>
+    <div>
+      <div class="codewrap"><button class="copy">Copy</button><pre>python3 -m venv .venv
+source .venv/bin/activate
+pip install openai python-dotenv pydantic
+python first_call.py</pre></div>
+      <div class="band say" style="margin-top:12px"><b>Key idea:</b> One folder per project, one private set of packages, and the key in a file the code reads. Never in the code.</div>
+    </div>
+  </div>
+  <div class="band fail"><b>If you get an error:</b> 401 means check the key; 404 means check the model name; 503 or no connection means switch provider by changing the key, the base URL and the model.</div>
+  <div class="footer"><span>AI Mentor FCI · Week 3</span><span>13</span></div>
+  <aside class="notes">Read the steps aloud as you do them. Keep .env closed the whole time: prepare it before the session. On Ubuntu, python3 creates the environment; after activation, python and pip point to it. If python3 -m venv fails, run sudo apt install python3-venv before the session. Errors you met in testing: a typo in the model name gave 404; Gemini gave 503 while the code was right. To switch to Groq: api_key=os.getenv("GROQ_API_KEY"), base_url="https://api.groq.com/openai/v1", model="openai/gpt-oss-20b".</aside>
+</section>
+
+<section class="slide">
+  <span class="tag">First API call</span>
+  <h2>The same call with the Responses API</h2>
+  <p class="lead">OpenAI's newer API does the same job with a simpler shape, and is recommended for new projects. We still teach Chat Completions first, because the fallback providers speak it.</p>
+  <div class="grid" style="grid-template-columns:1.25fr 1fr;align-items:start">
+    <div class="codewrap"><button class="copy">Copy</button><pre>response = client.responses.create(
+    model=<span class="s">"gpt-6-luna"</span>,
+    instructions=<span class="s">"Answer in two sentences."</span>,
+    input=<span class="s">"Explain what a token is."</span>,
+)
+
+print(response.output_text)
+print(response.usage.input_tokens, response.usage.output_tokens)</pre></div>
+    <table style="font-size:16.5px">
+      <tr><th>Chat Completions</th><th>Responses</th></tr>
+      <tr><td><code>chat.completions.create</code></td><td><code>responses.create</code></td></tr>
+      <tr><td>system message</td><td><code>instructions</code></td></tr>
+      <tr><td>user message</td><td><code>input</code></td></tr>
+      <tr><td><code>choices[0].message.content</code></td><td><code>output_text</code></td></tr>
+      <tr><td><code>prompt_tokens</code> / <code>completion_tokens</code></td><td><code>input_tokens</code> / <code>output_tokens</code></td></tr>
+    </table>
+  </div>
+  <div class="band say" style="margin-top:14px"><b>Key idea:</b> same request, same answer, new names. Chat Completions is not going away, but new OpenAI features arrive in Responses first.</div>
+  <div class="footer"><span>AI Mentor FCI · Week 3</span><span>14</span></div>
+  <aside class="notes">OpenAI migration guide (26 Nov 2026): minimal example with responses.create, instructions, input and output_text. Usage names checked in the openai library 3.58.0. Tested against a local mock only.</aside>
+</section>
+
+<section class="slide demo">
+  <span class="tag">Demo</span>
+  <span class="label demo">DEMO 2</span>
+  <h2>The Responses API, side by side</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;align-items:start;margin-top:6px">
+    <div><ol class="steps"><li>Create <code>responses_call.py</code> with the same imports, <code>load_dotenv()</code> and <code>client</code> as <code>first_call.py</code>.</li><li>Add the Responses code from the previous slide.</li><li>Run it.</li><li>Compare the two files: <code>create</code> and <code>create</code>, system message and <code>instructions</code>, <code>content</code> and <code>output_text</code>.</li><li>Compare the token counts of the two runs: close, but not equal.</li></ol></div>
+    <div>
+      <div class="codewrap"><button class="copy">Copy</button><pre>python responses_call.py</pre></div>
+      <div class="band say" style="margin-top:12px"><b>Key idea:</b> Two ways to ask the same thing. Chat Completions also works with Groq, Gemini and Ollama; Responses is OpenAI's newer API.</div>
+    </div>
+  </div>
+  <div class="band fail"><b>If you get an error:</b> other providers may not support <code>responses.create</code>. With them, use Chat Completions.</div>
+  <div class="footer"><span>AI Mentor FCI · Week 3</span><span>15</span></div>
+  <aside class="notes">Groq's OpenAI compatibility page mentions a Responses API, but it was not tested; Gemini and Ollama were not checked. If the call fails, show the code and the comparison table instead of switching provider.</aside>
+</section>
+
+<!-- ============ TOKENS & COST ============ -->
+<section class="slide">
+  <span class="tag">Tokens and cost</span>
+  <h2>Reading the token counts</h2>
+  <p class="lead">Every reply tells you how many tokens went in and came out. That is your bill. Two kinds of tokens are easy to miss.</p>
+  <div class="grid g2">
+    <div class="card"><h3>Input includes more than your words</h3><p>The provider wraps your messages in its own format before the model reads them. A one-line prompt can count as 80 input tokens.</p></div>
+    <div class="card"><h3>Output includes hidden thinking</h3><p>Reasoning models think before they answer. Those <b>reasoning tokens</b> count as output, so you pay for them even though you never see them.</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px;align-items:start">
+    <div class="codewrap"><pre>print(response.usage)
+
+<span class="c"># A real run on Groq (gpt-oss-20b):</span>
+<span class="c"># completion_tokens = 203</span>
+<span class="c">#   reasoning_tokens = 125   ← thinking</span>
+<span class="c">#   visible answer   =  78</span></pre></div>
+    <div class="card dark"><div class="big">60%</div><p style="margin-top:8px">of the output tokens in that run were thinking that nobody saw.</p></div>
+  </div>
+  <div class="footer"><span>AI Mentor FCI · Week 3</span><span>16</span></div>
+  <aside class="notes">Real numbers from your test on Groq openai/gpt-oss-20b, 25 Nov 2026: prompt 95, completion 203, reasoning 125. "Say hello" counted as 78 input tokens on Groq and 19 on Gemini. gpt-6-luna also uses reasoning tokens (default effort "medium").</aside>
+</section>
+
+<section class="slide demo">
+  <span class="tag">Demo</span>
+  <span class="label demo">DEMO 3</span>
+  <h2>Token counts and cost, in code</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;align-items:start;margin-top:6px">
+    <div><ol class="steps"><li>Add <code>print(response.usage)</code> at the end of <code>first_call.py</code> and run it.</li><li>Find <code>reasoning_tokens</code> and compare it with the length of the visible answer.</li><li>Add the cost lines and run again.</li><li>Run it once more: the token counts, and so the cost, change.</li><li>Ask for three paragraphs instead: the output tokens jump.</li></ol></div>
+    <div>
+      <div class="codewrap"><button class="copy">Copy</button><pre>usage = response.usage
+cost = (usage.prompt_tokens * 0.10
+        + usage.completion_tokens * 0.50) / 1_000_000
+print(f<span class="s">"Estimated cost: ${cost:.6f}"</span>)</pre></div>
+      <div class="band say" style="margin-top:12px"><b>Key idea:</b> You pay for tokens you never see: the wrapping around your message, and the model's thinking. The same question costs a little differently every time.</div>
+    </div>
+  </div>
+  <div class="footer"><span>AI Mentor FCI · Week 3</span><span>17</span></div>
+  <aside class="notes">0.10 and 0.50 are gpt-6-luna's prices per 1M tokens (model page, 26 Nov 2026). If you switched to Groq, use 0.075 and 0.30. In your own test, the same prompt gave 191, 215 and 244 output tokens on three runs.</aside>
+</section>
+
+<section class="slide">
+  <span class="tag">Tokens and cost</span>
+  <h2>Estimate the cost first</h2>
+  <p class="lead">Before you build anything, multiply. Prices are per one million tokens, and input and output have different prices.</p>
+  <div class="card" style="text-align:center;font-size:24px;padding:20px"><b>cost</b> = (input tokens × input price + output tokens × output price) ÷ 1,000,000</div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card"><h3><span class="n">1</span>Estimate tokens</h3><p>500 input<br>300 output</p></div>
+    <div class="card"><h3><span class="n">2</span>Look up prices</h3><p>gpt-6-luna:<br>$0.10 in, $0.50 out</p></div>
+    <div class="card"><h3><span class="n">3</span>Multiply</h3><p>(500 × 0.10 + 300 × 0.50) ÷ 1,000,000</p></div>
+  </div>
+  <div class="band" style="display:flex;align-items:center;gap:26px"><span class="big" style="font-size:48px">$0.0002</span><span>per call, or $0.20 per 1,000 calls. 10,000 calls a day would cost about $2 a day.</span></div>
+  <div class="footer"><span>AI Mentor FCI · Week 3</span><span>18</span></div>
+  <aside class="notes">(500 × 0.10 + 300 × 0.50) / 1,000,000 = (50 + 150) / 1,000,000 = $0.0002. Programme sheet (required): estimating cost per request, and a cost table for the models the cohort will use (two slides on).</aside>
+</section>
+
+<section class="slide turn">
+  <span class="tag">Tokens and cost</span>
+  <span class="label turn">YOUR TURN</span>
+  <h2>Work out a cost</h2>
+  <p class="lead">On paper or in a calculator. Then one person reads the answer aloud.</p>
+  <div class="grid g2">
+    <div class="card"><h3>The call</h3><p>500 input tokens and 300 output tokens on <b>gpt-6.2-sol</b>.</p><p>Prices: <b>$2.00</b> per 1M input tokens, <b>$10.00</b> per 1M output tokens.</p></div>
+    <div class="card"><h3>Questions</h3><ol class="steps"><li>What does one call cost?</li><li>What would 10,000 calls a day cost?</li><li>How many times more than gpt-6-luna is that?</li></ol></div>
+  </div>
+  <div class="footer"><span>AI Mentor FCI · Week 3</span><span>19</span></div>
+  <aside class="notes">Answers: (1) (500 × 2 + 300 × 10) / 1,000,000 = (1,000 + 3,000) / 1,000,000 = $0.004. (2) 10,000 × 0.004 = $40 a day. (3) 0.004 / 0.0002 = 20 times more than gpt-6-luna.</aside>
+</section>
+
+<section class="slide">
+  <span class="tag">Tokens and cost</span>
+  <h2>Same call, very different cost</h2>
+  <p class="lead">Cost per 1,000 calls of 500 input and 300 output tokens, at paid rates. The most expensive model here costs over 100 times the cheapest.</p>
+  <div class="grid" style="grid-template-columns:1.7fr 1fr;align-items:center">
+    <div class="bars">
+      <div class="bar"><span>Groq gpt-oss-20b</span><div class="track"><div class="fill" style="width:0.8%;background:var(--orange)"></div></div><span class="v">$0.13</span></div>
+      <div class="bar"><span>OpenAI gpt-6-luna</span><div class="track"><div class="fill" style="width:1.25%;background:var(--teal)"></div></div><span class="v">$0.20</span></div>
+      <div class="bar"><span>Gemini 3.1 Flash-Lite</span><div class="track"><div class="fill" style="width:3.6%;background:var(--green)"></div></div><span class="v">$0.58</span></div>
+      <div class="bar"><span>OpenAI gpt-6.2-sol</span><div class="track"><div class="fill" style="width:25%;background:var(--teal)"></div></div><span class="v">$4.00</span></div>
+      <div class="bar"><span>OpenAI gpt-6.2-astra</span><div class="track"><div class="fill" style="width:100%;background:var(--teal)"></div></div><span class="v">$16.00</span></div>
+    </div>
+    <div class="card dark"><div class="big">125×</div><p style="margin-top:8px">Pick the smallest model that does the job well. Test on real examples before you choose.</p></div>
+  </div>
+  <div class="band say" style="margin-top:16px"><b>Watch out:</b> price per token is not price per answer. In testing, Groq used five times more tokens than Gemini for the same question, so the two calls cost almost the same.</div>
+  <div class="footer"><span>AI Mentor FCI · Week 3</span><span>20</span></div>
+  <aside class="notes">Prices per 1M tokens (in / out): Groq gpt-oss-20b $0.075 / $0.30 (24 Nov); gpt-6-luna $0.10 / $0.50; Gemini 3.1 Flash-Lite $0.25 / $1.50 (24 Nov); gpt-6.2-sol $2 / $10; gpt-6.2-astra $8 / $40 (26 Nov). Ratio 16.00 / 0.1275 = 125. Groq vs Gemini from your test on 25 Nov: Groq 95 in / 244 out ($0.000080), Gemini 19 in / 52 out ($0.000083). Handbook watch-for: cost blindness now means expensive designs in Week 13.</aside>
+</section>
+
+<!-- ============ KEY SAFETY ============ -->
+<section class="slide">
+  <span class="tag">Key safety</span>
+  <h2>Keep keys safe</h2>
+  <p class="lead">A key is like a credit card number for the API. Anyone who has it can spend money in your name.</p>
+  <div class="grid g2">
+    <div class="card"><h3 class="green">Do</h3><ul><li>Keep keys in a <code>.env</code> file</li><li>List <code>.env</code> in <code>.gitignore</code></li><li>Share a <code>.env.example</code> with no real key</li><li>Replace a key the moment it leaks</li></ul></div>
+    <div class="card"><h3 class="red">Do not</h3><ul><li>Type a key into the script</li><li>Commit it to GitHub</li><li>Paste it in a chat, an email or a screenshot</li><li>Show <code>.env</code> on a projector</li></ul></div>
+  </div>
+  <div class="footer"><span>AI Mentor FCI · Week 3</span><span>21</span></div>
+  <aside class="notes">Programme sheet (required): keys in a .env file, .env in .gitignore, nothing committed to a repository. Handbook watch-for: keys committed to a repository.</aside>
+</section>
+
+<section class="slide demo">
+  <span class="tag">Demo</span>
+  <span class="label demo">DEMO 4</span>
+  <h2>Git never sees the key</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;align-items:start;margin-top:6px">
+    <div><ol class="steps"><li>Run <code>git init</code>, then <code>git status</code>.</li><li><code>first_call.py</code> and <code>.gitignore</code> are in the list.</li><li><code>.env</code> and <code>.venv/</code> are not in the list.</li><li>The two lines in <code>.gitignore</code> are the reason.</li></ol></div>
+    <div>
+      <div class="codewrap"><button class="copy">Copy</button><pre>git init
+git status</pre></div>
+      <div class="band say" style="margin-top:12px"><b>Key idea:</b> Git cannot see the key file, so it can never be pushed to GitHub. That is <code>.gitignore</code> working.</div>
+    </div>
+  </div>
+  <div class="footer"><span>AI Mentor FCI · Week 3</span><span>22</span></div>
+  <aside class="notes">You ran this yourself on 25 Nov. Do not open .env to prove it holds a key; the git status list is the proof.</aside>
+</section>
+
+<!-- ============ STRUCTURED OUTPUT ============ -->
+<section class="slide">
+  <span class="tag">Structured output</span>
+  <h2>Structured output: why</h2>
+  <p class="lead">Free text is easy for people to read and hard for programs to use. When your code needs the answer, ask for a fixed JSON shape and check it.</p>
+  <div class="grid g2">
+    <div class="card"><h3 class="red">Free text</h3><p><i>"Heba scored 48 out of 100, so unfortunately she did not pass this time."</i></p><p class="muted">Your code would have to search the sentence for the mark.</p></div>
+    <div class="card"><h3 class="green">JSON with a schema</h3><pre style="font-size:16px">{"student": "Heba", "mark": 48, "passed": false}</pre><p class="muted" style="margin-top:10px">Your code reads <code>mark</code> directly.</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card dark"><h3>Schema</h3><p>The contract: field names and their types.</p></div>
+    <div class="card dark"><h3>Validation</h3><p>The guard: it checks every reply really has that shape.</p></div>
+  </div>
+  <div class="footer"><span>AI Mentor FCI · Week 3</span><span>23</span></div>
+  <aside class="notes">Programme sheet (required): asking for JSON that follows a schema and validating it. Ask: where in your work would a fixed shape help? (marks, attendance, feedback categories).</aside>
+</section>
+
+<section class="slide">
+  <span class="tag">Structured output</span>
+  <h2>Structured output in code</h2>
+  <p class="lead">Pydantic describes the shape. <code>parse()</code> sends it with the request and validates the reply. You get a Python object back, not a sentence.</p>
+  <div class="grid" style="grid-template-columns:1.5fr 1fr;align-items:start">
+    <div class="codewrap"><button class="copy">Copy</button><pre>from pydantic import BaseModel
+
+<span class="k">class</span> Grade(BaseModel):       <span class="c"># the schema</span>
+    student: str
+    mark: int
+    passed: bool
+
+completion = client.chat.completions.parse(
+    model=<span class="s">"gpt-6-luna"</span>,
+    messages=[
+        {<span class="s">"role"</span>: <span class="s">"system"</span>, <span class="s">"content"</span>: <span class="s">"Extract the student's grade."</span>},
+        {<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"Heba got 48. Pass mark is 50."</span>},
+    ],
+    response_format=Grade,
+)
+grade = completion.choices[0].message.parsed
+print(grade.mark, grade.passed)</pre></div>
+    <div class="grid" style="gap:12px">
+      <div class="card"><b class="orange">Right shape</b><p class="small">You get <code>Grade(student='Heba', mark=48, passed=False)</code>.</p></div>
+      <div class="card"><b class="red">Wrong shape</b><p class="small">A <code>ValidationError</code> naming the bad field. Bad data never slips in silently.</p></div>
+      <div class="card dark"><b style="color:var(--amber)">Shape, not truth</b><p class="small">Valid JSON can still be wrong. Here the model works out "passed" itself. Check it.</p></div>
+    </div>
+  </div>
+  <div class="footer"><span>AI Mentor FCI · Week 3</span><span>24</span></div>
+  <aside class="notes">Tested offline with openai 3.58.0 and pydantic against a mock: parse() sent a strict json_schema and returned a Grade; a reply with "mark": "forty-eight" raised a ValidationError. gpt-6-luna lists structured outputs. Groq lists strict structured outputs for gpt-oss-20b; Gemini's layer has reported problems with optional and nested fields; Ollama not checked.</aside>
+</section>
+
+<section class="slide demo">
+  <span class="tag">Demo</span>
+  <span class="label demo">DEMO 5</span>
+  <h2>A schema, validation, then a real call</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;align-items:start;margin-top:6px">
+    <div>
+      <h3>Part A · no API</h3>
+      <ol class="steps"><li>Create <code>validate_demo.py</code> with the code below and run it.</li><li>A reply with the right shape becomes an object, and <code>mark</code> is an <code>int</code>.</li><li>A reply with the wrong shape is rejected. The error names the field, the value and the reason.</li></ol>
+      <div class="codewrap"><button class="copy">Copy</button><pre style="font-size:13.5px">from pydantic import BaseModel, ValidationError
+
+<span class="k">class</span> Grade(BaseModel):
+    student: str
+    mark: int
+    passed: bool
+
+print(Grade.model_validate_json(
+    <span class="s">'{"student": "Heba", "mark": 48, "passed": false}'</span>))
+<span class="k">try</span>:
+    Grade.model_validate_json(
+        <span class="s">'{"student": "Heba", "mark": "forty-eight", "passed": false}'</span>)
+<span class="k">except</span> ValidationError <span class="k">as</span> e:
+    print(e)</pre></div>
+    </div>
+    <div>
+      <h3>Part B · the model fills it</h3>
+      <ol class="steps"><li>Create <code>structured.py</code>: the same first lines as <code>first_call.py</code>, plus the code from the previous slide.</li><li>Run it. Read the raw JSON, then the Python object.</li><li>Check <code>passed</code>: nobody told the model "failed". It worked it out itself.</li></ol>
+      <div class="band say" style="margin-top:10px"><b>Key idea:</b> the schema is the contract. Validation is the guard at the door. It checks the shape, not the truth.</div>
+    </div>
+  </div>
+  <div class="footer"><span>AI Mentor FCI · Week 3</span><span>25</span></div>
+  <aside class="notes">Part A needs no key and no internet, so it works even if every provider fails. Optional question for the room: what if mark were "48" in quotes? Let them guess, then try it.</aside>
+</section>
+
+<!-- ============ FUNCTION CALLING ============ -->
+<section class="slide">
+  <span class="tag">Function calling</span>
+  <h2>Function calling: the idea</h2>
+  <p class="lead">A model can only write text. Function calling lets it ask <i>your</i> program to do something, such as look up a mark, and then use the result.</p>
+  <div class="flow">
+    <div class="card"><h3><span class="n">1</span>You ask</h3><p class="small">A question reaches the model, with a list of functions it may ask for.</p></div><div class="arrow">→</div>
+    <div class="card"><h3><span class="n" style="background:var(--orange)">2</span>Model asks</h3><p class="small">It replies: "call <code>get_mark</code> with student = Heba."</p></div><div class="arrow">→</div>
+    <div class="card"><h3><span class="n" style="background:var(--green)">3</span>Your code runs it</h3><p class="small">Your program runs the function and sends the result back.</p></div><div class="arrow">→</div>
+    <div class="card"><h3><span class="n">4</span>Model answers</h3><p class="small">It reads the result and writes the final answer.</p></div>
+  </div>
+  <div class="band">The model never runs anything. Your code does. Week 7 turns this into an agent loop.</div>
+  <div class="footer"><span>AI Mentor FCI · Week 3</span><span>26</span></div>
+  <aside class="notes">Concept only. Programme sheet (required): function calling as a concept, full treatment in Week 7. Say the takeaway line out loud. Detail if asked: on gpt-6-luna, Chat Completions supports function calling only with reasoning effort "none"; Responses is recommended for tools (model page).</aside>
+</section>
+
+<section class="slide turn">
+  <span class="tag">Function calling</span>
+  <span class="label turn">YOUR TURN</span>
+  <h2>Draw the four steps</h2>
+  <p class="lead">With your neighbour, on paper. No code.</p>
+  <div class="grid g2">
+    <div class="card"><h3>The situation</h3><p>A student asks the assistant: <i>"What did I get in the Python exam?"</i></p><p>Your program has a function <code>get_mark(student, course)</code> that reads the gradebook.</p></div>
+    <div class="card"><h3>Draw and label</h3><ol class="steps"><li>Who sends what to whom, in order?</li><li>What exactly does the model send back in step 2?</li><li>Where does the gradebook data travel, and who sees it?</li></ol></div>
+  </div>
+  <div class="footer"><span>AI Mentor FCI · Week 3</span><span>27</span></div>
+  <aside class="notes">Answers: (1) student → your program → model (question + function list); model → your program (a request to call get_mark with student and course); your program runs get_mark → sends the mark to the model; model → final answer → student. (2) A function name and arguments, as structured data, not the mark. (3) The mark goes from your gradebook to the model provider in step 3, so the data rules apply: this is why student data on a free tier is a problem. Handbook (Week 7): participants must be able to draw this unaided.</aside>
+</section>
+
+<!-- ============ IMAGES ============ -->
+<section class="slide">
+  <span class="tag">Images</span>
+  <h2>Sending an image</h2>
+  <p class="lead">A vision model reads a picture together with your question. The message content becomes a list: one text part and one image part.</p>
+  <div class="codewrap"><button class="copy">Copy</button><pre>import base64
+image_b64 = base64.b64encode(open(<span class="s">"chart.png"</span>, <span class="s">"rb"</span>).read()).decode()
+
+response = client.chat.completions.create(
+    model=<span class="s">"gpt-6-luna"</span>,
+    messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: [
+        {<span class="s">"type"</span>: <span class="s">"text"</span>, <span class="s">"text"</span>: <span class="s">"Describe this chart in two sentences."</span>},
+        {<span class="s">"type"</span>: <span class="s">"image_url"</span>, <span class="s">"image_url"</span>: {<span class="s">"url"</span>: f<span class="s">"data:image/png;base64,{image_b64}"</span>}},
+    ]}],
+)
+print(response.choices[0].message.content)</pre></div>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><b>Images cost tokens too</b><p class="small">Check the input tokens after the call.</p></div>
+    <div class="card"><b>Not every model sees</b><p class="small">Our Groq and Ollama fallback models are text-only.</p></div>
+    <div class="card"><b>Public images only</b><p class="small">No student work and no exam scans.</p></div>
+  </div>
+  <div class="footer"><span>AI Mentor FCI · Week 3</span><span>28</span></div>
+  <aside class="notes">Programme sheet (recommended): multimodal input. gpt-6-luna accepts image input (model page). Message shape tested against a local mock only.</aside>
+</section>
+
+<section class="slide demo">
+  <span class="tag">Demo</span>
+  <span class="label demo">DEMO 6</span>
+  <h2>The model reads a chart</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;align-items:start;margin-top:6px">
+    <div><ol class="steps"><li>Look at <code>chart.png</code>: pass rate by course. The data is made up.</li><li>Create <code>image_call.py</code>: the same first lines as <code>first_call.py</code>, plus the code from the previous slide.</li><li>Run it, and compare the description with the chart.</li><li>Add <code>print(response.usage)</code>, run again, and compare the input tokens with a text-only call.</li></ol></div>
+    <div>
+      <div class="codewrap"><button class="copy">Copy</button><pre>python image_call.py</pre></div>
+      <div class="band say" style="margin-top:12px"><b>Key idea:</b> Same call, but the message now carries a picture. The image is paid for as input tokens.</div>
+    </div>
+  </div>
+  <div class="band fail"><b>If you get an error:</b> not every model can see. The Groq and Ollama models we use today are text-only; use a vision model such as <code>gpt-6-luna</code>.</div>
+  <div class="footer"><span>AI Mentor FCI · Week 3</span><span>29</span></div>
+  <aside class="notes">chart.png is in the Week 3 demo kit: pass rate by course, made-up data (Python 86%, Databases 72%, Networks 64%, AI Basics 91%). Skip this demo if time is short.</aside>
+</section>
+
+<!-- ============ Q&A ============ -->
+<section class="slide dark">
+  <span class="tag">Q&amp;A</span>
+  <div style="margin-top:50px">
+    <h1>Your questions</h1>
+    <p class="lead" style="margin-top:18px">Anything from this week: the talk, the models, the API, cost, keys, data. Some questions to start with:</p>
+    <ul style="color:#fff;font-size:22px">
+      <li>Why did my token count differ from the example, and from my last run?</li>
+      <li>Is my data safe on a free tier?</li>
+      <li>When should I use Responses instead of Chat Completions?</li>
+      <li>Which model should my students use, and who pays?</li>
+    </ul>
+  </div>
+  <div class="footer"><span>AI Mentor FCI · Week 3</span><span>30</span></div>
+  <aside class="notes">Write questions on the board as they come, then answer in groups. Short answers to the starters: (1) each model splits text differently, providers add their own wrapping, and the answer itself changes from run to run; (2) on the Gemini free tier, content is used to improve Google's products (pricing page), so use made-up or public data; (3) Responses for new OpenAI-only projects, Chat Completions when the same code must work with other providers; (4) for student labs the free paths (Gemini free tier, Groq free plan, Ollama) avoid billing; check each provider's terms for students. When Q&amp;A time is up, move on even if questions remain; offer to answer the rest in the group chat.</aside>
+</section>
+
+<!-- ============ TASK REVIEW ============ -->
+<section class="slide">
+  <span class="tag">Task review</span>
+  <h2>Your task: a first API call</h2>
+  <p class="lead">A working Python script that makes one call and shows what it cost. Next we look at some of yours.</p>
+  <div class="grid g2">
+    <div class="card"><h3><span class="n">1</span>Two prompts</h3><p>A system prompt and a user prompt, about your own subject.</p></div>
+    <div class="card"><h3><span class="n" style="background:var(--green)">2</span>Call the endpoint</h3><p>A chat-completion request to the model you chose.</p></div>
+    <div class="card"><h3><span class="n" style="background:var(--orange)">3</span>Print the answer</h3><p>Show the response text in the terminal.</p></div>
+    <div class="card"><h3><span class="n" style="background:var(--red)">4</span>Report the cost</h3><p>Token counts, and the estimated cost of the call.</p></div>
+  </div>
+  <div class="footer"><span>AI Mentor FCI · Week 3</span><span>31</span></div>
+  <aside class="notes">Lab deliverable per the handbook Week 3 section: a working script that calls a chat-completion endpoint with a system prompt and a user prompt, prints the response, and reports the token count and estimated cost of the call.</aside>
+</section>
+
+<section class="slide turn">
+  <span class="tag">Task review</span>
+  <span class="label turn">REVIEW TIME</span>
+  <h2>Show your script</h2>
+  <p class="lead">Three participants show their work, one at a time. Everyone else asks one question.</p>
+  <div class="grid g2">
+    <div class="card"><h3>Each presenter</h3><ol class="steps"><li>Share your screen and open your script.</li><li>Run it. Read out the answer and the token counts.</li><li>Explain how you worked out the cost.</li><li>Show your <code>.gitignore</code>.</li></ol></div>
+    <div class="card"><h3>The group</h3><ol class="steps"><li>One question each: why this model? why this prompt?</li><li>Is the key anywhere in the code?</li><li>Would the cost change if the answer were longer?</li></ol><p class="small muted" style="margin-top:6px">We write each result into the table on the next slide.</p></div>
+  </div>
+  <div class="footer"><span>AI Mentor FCI · Week 3</span><span>32</span></div>
+  <aside class="notes">Pick presenters in advance. Handbook review idea: compare cost per call across the participants' models and settings. Someone who cannot show a token count has not finished the task; say it kindly and help them after the session.</aside>
+</section>
+
+<section class="slide">
+  <span class="tag">Task review</span>
+  <h2>Compare your runs</h2>
+  <p class="lead">We fill this table from the presenters and anyone else who wants to add a row, then answer the three questions together.</p>
+  <table>
+    <tr><th style="width:26%">Provider and model</th><th>Input tokens</th><th>Output tokens</th><th>Cost per call</th><th>Per 1,000 calls</th><th>What you changed</th></tr>
+    <tr><td class="muted"><i>gpt-6-luna (example)</i></td><td class="muted"><i>500</i></td><td class="muted"><i>300</i></td><td class="muted"><i>$0.0002</i></td><td class="muted"><i>$0.20</i></td><td class="muted"><i>nothing</i></td></tr>
+    <tr><td class="blank"></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="blank"></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="blank"></td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card"><b>1.</b> Which model gave the best answer per dollar?</div>
+    <div class="card"><b>2.</b> How many of your output tokens were reasoning?</div>
+    <div class="card"><b>3.</b> What would 10,000 calls a day cost?</div>
+  </div>
+  <div class="footer"><span>AI Mentor FCI · Week 3</span><span>33</span></div>
+  <aside class="notes">Fill on the whiteboard or in a shared sheet; this HTML table is a guide. The first row is the example, not a real run. Ask what they used; do not assume. Question 3 for the example: $2 a day.</aside>
+</section>
+
+<section class="slide">
+  <span class="tag">Task review</span>
+  <h2>When something goes wrong</h2>
+  <p class="lead">Read the last line of the error first. A 4xx code means check your side; a 5xx code means it is the provider's side.</p>
+  <table>
+    <tr><th style="width:17%">What you see</th><th>Likely cause</th><th style="width:40%">What to do</th></tr>
+    <tr><td><b>Missing key</b></td><td><code>.env</code> missing, in another folder, or the name is wrong</td><td class="orange"><b>Put .env next to the script and check the name</b></td></tr>
+    <tr><td><b>401</b></td><td>Wrong, expired or deleted key</td><td class="orange"><b>Create a new key and update .env</b></td></tr>
+    <tr><td><b>404</b></td><td>The model name has a typo, or is not on that provider</td><td class="orange"><b>Copy the exact model name from the provider's page</b></td></tr>
+    <tr><td><b>429</b></td><td>Free-tier or plan limit reached, or too many requests</td><td class="orange"><b>Wait a minute, or switch to the next fallback</b></td></tr>
+    <tr><td><b>503</b></td><td>The provider's server is busy or down</td><td class="orange"><b>Try again later, or switch provider</b></td></tr>
+  </table>
+  <div class="band say" style="margin-top:14px"><b>Read a traceback:</b> the last line tells you <i>what</i>; the first line with your own file name tells you <i>where</i>; skip the library lines in between.</div>
+  <div class="footer"><span>AI Mentor FCI · Week 3</span><span>34</span></div>
+  <aside class="notes">Ask: who hit one of these while doing the task? Use their error as the example. The 404 and 503 rows come from your own test runs (24 and 25 Nov). The openai library retries 5xx errors automatically before raising them.</aside>
+</section>
+
+<section class="slide ink">
+  <span class="tag">Close</span>
+  <h2>Where this returns, and where to read more</h2>
+  <div class="grid g3" style="margin-top:18px">
+    <div class="card dark"><h3>Weeks 5–6</h3><p>Your own LLM app. Roles and parameters in depth.</p></div>
+    <div class="card dark"><h3>Week 7</h3><p>Agent foundations. Function calling becomes a loop.</p></div>
+    <div class="card dark"><h3>Week 13</h3><p>Agentic RAG. Cost blindness gets expensive.</p></div>
+  </div>
+  <h3 style="color:var(--amber);margin-top:22px">Additional resources</h3>
+  <ul style="color:#E6EEF0;font-size:18px">
+    <li>ChatGPT Prompt Engineering for Developers (OpenAI, DeepLearning.AI): deeplearning.ai/courses/chatgpt-prompt-eng</li>
+    <li>Building with the Claude API (Anthropic Academy): anthropic.skilljar.com/claude-with-the-anthropic-api</li>
+    <li>Claude Platform 101 (Anthropic Academy): anthropic.skilljar.com/claude-platform-101</li>
+    <li>OpenAI API documentation: platform.openai.com/docs</li>
+  </ul>
+  <p style="color:#fff;font-size:22px;margin-top:10px"><b>Next: Week 4,</b> AI-assisted coding with GitHub Copilot.</p>
+  <div class="footer"><span>AI Mentor FCI · Week 3</span><span>35</span></div>
+  <aside class="notes">Resources are the list the programme team shared for Week 3. Remind participants of the Week 4 task: a small module built with Copilot, plus a written critique of the generated code.</aside>
+</section>
+
+</div>
+<div id="notes"></div>
+<div id="hint">← → move · N notes · F full screen</div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var stage=document.getElementById('stage'), notes=document.getElementById('notes'), bar=document.getElementById('progress');
+  var i=0, showNotes=false;
+  function fit(){var nh=showNotes?notes.offsetHeight:0;var s=Math.min(window.innerWidth/1280,(window.innerHeight-nh)/720);stage.style.transform='translate(-50%,-50%) scale('+s+')';stage.style.top=showNotes?((window.innerHeight-nh)/2)+'px':'50%';}
+  function renderNotes(){var a=slides[i].querySelector('aside.notes');
+    notes.innerHTML='<b>Slide '+(i+1)+' of '+slides.length+' · notes:</b> '+(a?a.innerHTML:'');}
+  function go(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach(function(s,k){s.classList.toggle('active',k===i)});
+    renderNotes();bar.style.width=((i+1)/slides.length*100)+'%';try{history.replaceState(null,'','#'+(i+1))}catch(e){}fit();}
+  document.addEventListener('keydown',function(e){
+    if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();go(i+1)}
+    else if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();go(i-1)}
+    else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(slides.length-1)}
+    else if(e.key==='n'||e.key==='N'){showNotes=!showNotes;notes.style.display=showNotes?'block':'none';fit()}
+    else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}else{document.exitFullscreen&&document.exitFullscreen()}}
+  });
+  document.addEventListener('click',function(e){if(e.target.closest('.copy')||e.target.closest('pre')||e.target.closest('#notes'))return;if(e.clientX>window.innerWidth/2)go(i+1);else go(i-1)});
+  document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.querySelector('pre').innerText;
+    try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1200)},function(){})}catch(err){}});});
+  window.addEventListener('resize',fit);
+  setTimeout(function(){var h=document.getElementById('hint');if(h)h.style.opacity='0'},6000);
+  var start=parseInt((location.hash||'#1').slice(1),10);go(isNaN(start)?0:start-1);
+})();
+</script>
+</body>
+</html>
