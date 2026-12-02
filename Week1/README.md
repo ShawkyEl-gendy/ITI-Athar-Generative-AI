@@ -1,4 +1,4 @@
-# Weeks 1–3 Assignments
+# Weeks 1
 
 This folder collects links to the assignment materials for Weeks 1, 2, and 3. The original files remain in their existing week folders.
 
