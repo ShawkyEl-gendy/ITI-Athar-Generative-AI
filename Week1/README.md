@@ -1,23 +1,32 @@
-# Week 1
+# Python Fundamentals — Week 1
 
-This folder contains the materials for the first week of the course.
+This folder contains the learning materials for Week 1 of the ITI-Athar Generative AI course.
+
+## Learning Objectives
+
+By the end of this week, you should be able to:
+
+- Write basic Python syntax.
+- Use Jupyter Notebook for Python exercises.
+- Understand Python fundamentals and core programming concepts.
+- Prepare a strong foundation for later courses that use Python.
 
 ## Python Course
 
-We will begin with the Python course. Please start studying the course now.
+Begin with the following Python course:
 
 - [Python course on MaharaTech](https://maharatech.gov.eg/course/view.php?id=43)
-- [Course session folder](https://drive.google.com/drive/folders/1NU_S_oRZTjHUfjUo9MOMMyVEmRAjIp0c)
+- [Course session folder](https://drive.google.com/drive/folders/1NU_S_oRZTjHUfjUoMOMMyVEmRAjIp0c)
 
-Focus on the following fundamental topics only:
+Focus only on these fundamental topics:
 
 - Python syntax
 - Jupyter Notebook
 - Python fundamentals
 
-There is no need to study advanced Python topics at this stage. The goal is to build a strong foundation that will help you follow the Udemy courses taught using Python.
+Advanced Python topics are not required at this stage.
 
-## Materials
+## Week Materials
 
 - [Python lab](Lab_Python.docx)
 - [Python exercises](main.py)
