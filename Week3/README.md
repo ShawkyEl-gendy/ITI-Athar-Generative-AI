@@ -1,4 +1,4 @@
-# Generative AI for the Developer
+# Generative AI for the Developer — Week 3
 
 We will begin next week, God willing, studying **Generative AI for the Developer**.
 
