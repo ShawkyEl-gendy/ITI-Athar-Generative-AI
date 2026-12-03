@@ -1,21 +1,24 @@
-# Weeks 1
+# Week 1
 
-This folder collects links to the assignment materials for Weeks 1, 2, and 3. The original files remain in their existing week folders.
+This folder contains the materials for the first week of the course.
 
-## Week 1
+## Python Course
+
+We will begin with the Python course. Please start studying the course now.
+
+- [Python course on MaharaTech](https://maharatech.gov.eg/course/view.php?id=43)
+- [Course session folder](https://drive.google.com/drive/folders/1NU_S_oRZTjHUfjUo9MOMMyVEmRAjIp0c)
+
+Focus on the following fundamental topics only:
+
+- Python syntax
+- Jupyter Notebook
+- Python fundamentals
+
+There is no need to study advanced Python topics at this stage. The goal is to build a strong foundation that will help you follow the Udemy courses taught using Python.
+
+## Materials
 
 - [Python lab](Lab_Python.docx)
 - [Python exercises](main.py)
 - [Dependencies](requirements.txt)
-
-## Week 2
-
-- [Solution](../Week2/Solution.docx)
-- [Week 2 lab deliverable](../Week2/Week%202%20Lab%20Deliverable.pdf)
-
-## Week 3
-
-- [Week 3 assignment](../Week3/Week3_Assignment.pdf)
-- [Week 3 session slides](../Week3/Week3_Session_Slides.html)
-- [Python exercises](../Week3/main.py)
-- [Dependencies](../Week3/requirements.txt)
